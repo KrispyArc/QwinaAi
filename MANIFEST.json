@@ -1,0 +1,15 @@
+{
+  "files": [
+    "LICENSE.txt",
+    "PUBLISHING-NOTES.md",
+    "README.md",
+    "assets/qwina-floral-banner.webp",
+    "assets/qwina-mark.svg",
+    "assets/qwina-wordmark.webp",
+    "index.html",
+    "script.js",
+    "styles.css"
+  ],
+  "source_audit_basis": "qwina_latest58.py static audit summary in conversation",
+  "runtime_validation": "not performed"
+}

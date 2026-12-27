@@ -1,372 +1,242 @@
-# ✦ QWINA — Your AI. Your PC. Your Rules.
-
 <p align="center">
+  <img src="assets/qwina-floral-banner.webp" alt="QWINA — Local-first AI, voice, vision and Windows automation" width="100%">
+</p>
 
-**A Local-First AI Desktop Automation Platform**  
-Voice • Vision • Direct Execution • Custom Workflows
-
+<h1 align="center">QWINA ✦</h1>
+<p align="center">
+  <strong>Your AI. Your PC. Your Rules.</strong><br>
+  Local-first AI · Voice · Vision · Windows Automation
 </p>
 
 <p align="center">
-
-*More than an AI assistant. A customizable command system for your Windows PC.*
-
+  An independent Windows desktop automation project by <strong>KrispyArc</strong>.
 </p>
 
 ---
 
 ## 🌌 About QWINA
 
-**QWINA** is a local-first AI desktop assistant designed to make Windows interaction more natural, intelligent and customizable.
+**QWINA** is a local-first Windows desktop assistant that combines voice recognition, local AI models, screen understanding and native desktop automation.
 
-It combines voice recognition, local AI models, screen understanding and native Windows automation to help users control their computers through natural language commands.
+Its hybrid approach is intentional:
 
-QWINA follows a hybrid execution philosophy: simple supported commands can use direct Python and Windows functions, while complex requests can use local AI for interpretation and reasoning.
+- Use direct Python and Windows functions for supported, predictable commands.
+- Use Windows UI Automation when accessible controls are available.
+- Use OCR and visual-model assistance when a task needs screen understanding.
+- Use local AI for language interpretation and more complex requests.
 
-The long-term vision is to develop QWINA into a configurable desktop automation platform that works across different Windows PCs — not just one machine.
+QWINA is an actively developed personal prototype. The project distinguishes between code that exists, work that is partially implemented, features that are planned, and behavior that has been tested on the target PC.
 
----
+## ⚡ Current Capabilities
 
-## ⚡ Core Features
+The following capabilities are represented in the audited `qwina_latest58.py` source. Their presence in code does **not** guarantee that every application, screen layout or command has been runtime-validated.
 
-| Feature | Description | Status |
-|---|---|---|
-| 🎙️ Voice Control | Microphone-based voice commands | Implemented |
-| 🗣️ Hinglish Understanding | Mixed Hindi-English command understanding | Implemented |
-| 🧠 Local AI | Local model integration through Ollama | Implemented |
-| 👁️ Screen Vision | Screen understanding and visual interaction | Implemented |
-| 🖱️ Grid-Based Pointer Control | Numbered screen grids and precise pointer selection | Implemented |
-| 🪟 Windows Automation | Open, focus and close supported applications | Implemented |
-| 🎵 Spotify Integration | Search, playlist playback and media controls | Implemented |
-| 🔊 Audio Management | System and individual application volume | Implemented |
-| ⌨️ Keyboard Automation | Shortcuts, typing and clipboard operations | Implemented |
-| ⚡ Direct Command Execution | Execute supported commands without unnecessary model inference | Existing foundation |
-| 🧩 Workflow Engine | Save and execute custom multi-step routines | Planned |
-| 🎨 Workflow Studio GUI | Build and customize routines through a graphical interface | Planned |
-| 🎧 Custom Playlist Presets | Configure playlist and media actions inside workflows | Planned |
-| 🖥️ Multi-PC Configuration | Adapt workflows to different Windows setups | Planned |
+| Area | Current implementation |
+|---|---|
+| Voice input | Right-Shift push-to-talk with Faster-Whisper |
+| Language handling | Hinglish command normalization; current transcription calls specify English |
+| Local AI | Ollama integration for local model workflows |
+| Screen understanding | Windows OCR and vision-model screenshot analysis |
+| UI automation | pywinauto / Windows UI Automation support |
+| Desktop control | Supported app launch, focus and close actions; keyboard, mouse and window operations |
+| Browser interaction | Supported browser navigation and common controls |
+| Messaging apps | WhatsApp and Discord recognition paths |
+| Pointer control | Numbered screen grid and pointer-relative selection |
+| Media | Spotify search/playback and media controls |
+| Audio / system tools | Volume, brightness and other supported desktop utilities |
+| Routines | Existing routine loading/saving and step-execution foundations; builder and reliability gaps remain |
 
-*Implemented describes functionality present in the code, not a guarantee that every scenario has passed testing.*
+**Important:** “Implemented” means represented in the audited source. It is not a measured success rate or a claim of complete reliability.
 
----
+## 🧭 Latest Source Audit
 
-## ⚙️ Hybrid Execution Architecture
+A static audit was performed on `qwina_latest58.py`.
 
-QWINA is not designed to send every command to an AI model.
+| Audit item | Result |
+|---|---|
+| Source size | 2,920 lines |
+| Python functions | 135 |
+| Python syntax compilation | Passed |
+| Windows desktop runtime testing | Not completed as part of this audit |
+| Microphone / model / app integration testing | Not completed as part of this audit |
 
-For supported everyday actions, it can use direct Python and Windows functions. More complex instructions can be routed to local AI or visual automation when needed.
+### Findings to address
+
+The audit identified several concrete reliability and completeness issues:
+
+1. **Vision click guard:** a generic visual-target path can continue when `found` is false if coordinates are present.
+2. **Positional targeting:** if a requested positional filter returns no candidates, the current fallback can restore the unfiltered candidate list.
+3. **OCR recovery:** OCR initialization failure can leave OCR disabled for the rest of the process instead of retrying.
+4. **Routine file safety:** routine JSON saving lacks a backup and safe atomic-write protection.
+5. **OCR precision:** the current OCR helper groups words into line-level boxes; individual word boxes are not yet exposed.
+6. **Relative targeting:** existing pointer/UIA-relative selection is not yet a general target-relative system for relationships such as right of, below, or second.
+7. **Voice tail preservation:** the early-command path can discard the remainder of the final transcription after an early command is executed.
+8. **Routine builder path:** the voice routine-building branch appears unreachable because its activation state is not set in the audited code.
+9. **Folder resolution:** a missing requested subfolder may resolve to a parent directory instead of failing clearly.
+10. **Action history:** the screen agent has temporary history, but there is no persistent, conversationally searchable action log.
+
+These are audit findings, not claims that fixes have already been applied.
+
+## 🧠 Hybrid Architecture
+
+QWINA does not need to send every supported action through a language model.
 
 ```mermaid
 flowchart TD
-    A[Voice / Text Command] --> B[Command Router]
-    B --> C{Choose Execution Path}
-    C -->|Known Simple Command| D[Direct Python Execution]
-    C -->|Complex Instruction| E[Local AI Model]
-    C -->|Visual Interaction| F[UI Automation / Vision]
-    C -->|Saved Routine| G[Workflow Engine]
-    D --> H[Action Execution]
+    A[Voice or Text Input] --> B[Command Handling]
+    B --> C{Execution Path}
+    C -->|Supported command| D[Direct Python / Windows action]
+    C -->|Accessible control| E[Windows UI Automation]
+    C -->|Screen understanding needed| F[OCR / Vision]
+    C -->|Language reasoning needed| G[Local AI via Ollama]
+    D --> H[Action result]
     E --> H
     F --> H
-    G --> I[Sequential Workflow Steps]
-    I --> H
-    H --> J[Verification and Response]
+    G --> H
+    H --> I[Response and result handling]
 ```
 
-### Why Hybrid Execution?
-
-- Avoid unnecessary model requests for supported simple commands.
-- Reduce dependence on GPU inference for direct actions.
-- Keep local AI available for complex reasoning.
-- Support repeatable multi-step automation.
-- Make command execution more predictable and configurable.
-
-Direct execution still uses normal CPU, memory and Windows resources. It does not mean the whole computer operates without resource usage.
-
----
-
-## 🎨 QWINA Workflow Studio — Custom Automation GUI
-
-One of the biggest planned upgrades is **QWINA Workflow Studio**.
-
-The goal is to let users create their own automation routines through a visual interface rather than hardcoding every routine in `qwina.py`.
-
-Users should be able to choose actions, configure parameters, arrange their order and save the resulting workflow.
-
-### Planned Studio Interface
-
-| GUI Section | Purpose |
-|---|---|
-| My Workflows | View and manage saved routines |
-| Create Workflow | Create a routine with a custom name and description |
-| Action Library | Select available automation actions |
-| Step Editor | Configure each action and its parameters |
-| Playlist Settings | Select available playlists and media actions |
-| Application Settings | Select apps to open, close or focus |
-| Folder & URL Settings | Choose folders, files and browser destinations |
-| Step Ordering | Reorder, disable or remove individual steps |
-| Trigger Settings | Assign phrases such as "Activate Studio Mode" |
-| Test & Run | Test a workflow and inspect its execution |
-| Import & Export | Share portable workflow configurations |
-
-### Example: Create Your Own Study Mode
-
-A user could create a routine in the GUI:
-
-1. Name the workflow: `Study Mode`
-2. Add action: Open Microsoft Edge.
-3. Add action: Open a selected study folder.
-4. Add action: Open Discord.
-5. Configure optional audio or notification settings.
-6. Save the workflow.
-
-Then the user can trigger it using:
-
-`"Hey QWINA, activate Study Mode."`
-
-### Example: Gaming Mode
-
-A configurable gaming routine could include:
-
-1. Open Discord.
-2. Launch a selected game.
-3. Open Spotify.
-4. Play a selected playlist.
-5. Apply configured volume settings.
-
-### Example: Studio Mode
-
-A future creator workflow could include:
-
-1. Open OBS Studio.
-2. Open Discord.
-3. Launch Spotify.
-4. Open a selected project folder.
-5. Apply configured audio settings.
-
-These are examples of future user-configurable workflows, not claims that the complete Workflow Studio is already implemented.
-
----
-
-## 🎧 Custom Playlist & Media Automation
-
-QWINA already has Spotify search, playlist playback and media-control functionality in its existing code.
-
-The Workflow Studio can eventually make these capabilities configurable as reusable media actions.
-
-Planned possibilities:
-
-- Select a playlist for a particular workflow.
-- Configure different playlists for Study, Gaming and Coding modes.
-- Add media playback as one step in a multi-action routine.
-- Configure volume settings alongside playlist playback.
-- Reuse the same media configuration across different workflows.
-
-Example:
-
-| Workflow | Configured Media |
-|---|---|
-| Study Mode | Selected focus playlist |
-| Gaming Mode | Selected gaming playlist |
-| Coding Mode | Selected coding playlist |
-| Relax Mode | Selected relaxing playlist |
-
-The ability to save and manage these custom playlist presets through the GUI is planned.
-
----
-
-## 🧠 Workflow Engine — How It Will Work
-
-The Workflow Engine is the execution foundation behind the future Studio GUI.
-
-The existing `execute(step, ...)` functionality already handles many individual action types. The planned engine will build on supported existing functions rather than unnecessarily duplicating them.
-
-Proposed execution process:
-
-1. Load a saved workflow.
-2. Validate its structure and action names.
-3. Validate required applications, paths and parameters.
-4. Execute actions sequentially.
-5. Verify important results.
-6. Track execution status.
-7. Report failures honestly.
-
-Additional planned controls:
-
-- Start and cancel workflows.
-- Pause and resume where supported.
-- Retry or skip optional steps.
-- Show the current execution step.
-- Maintain execution history.
-- Validate imported workflows.
-- Avoid executing arbitrary model-generated code.
-
-Workflow definitions will be stored separately from the main Python source, using configuration files such as:
-
-`%APPDATA%\QWINA\workflows.json`
-
-The workflow file will contain validated configuration data, not executable Python scripts.
-
----
-
-## 🧰 Technology Stack
-
-| Technology | Purpose |
-|---|---|
-| Python | Main application and automation |
-| Ollama | Local model management |
-| Qwen | Local language understanding |
-| Qwen Vision | Visual understanding experiments |
-| Whisper / OpenWhisper | Speech recognition |
-| Windows UI Automation | Discovering and interacting with UI elements |
-| Win32 / Windows APIs | Desktop and window interaction |
-| ComfyUI | Local image-generation experiments |
-
-The Workflow Studio interface and storage system are planned additions.
-
----
+The intended priority is predictable execution first, with UIA and vision used where they add value. Sending a mouse or keyboard input is not, by itself, proof that an action succeeded; important actions should be verified where practical.
 
 ## 🗺️ Development Roadmap
 
-The roadmap is organized around making QWINA reliable first, then expanding its automation capabilities.
+The next development cycle prioritizes reliability before expanding the feature set.
 
-### Phase 1 — Core Performance Validation
-**Status: In progress**
+### Phase A — Reliability hardening
+**Status: Current priority · fixes identified, not yet validated as completed**
 
-- Validate existing performance improvements.
-- Test voice recognition and partial transcription.
-- Verify chat-list caching and screen interaction.
-- Collect execution timing logs.
-- Check existing feature regressions.
+- Make `found=False` a hard stop for visual clicking.
+- Do not fall back to unfiltered candidates when a requested positional constraint has no match.
+- Add routine JSON backup and safer atomic saving.
+- Allow OCR initialization to retry after failure.
 
-### Phase 2 — Chat Matching & Safety
+### Phase B — OCR and relative targeting
 **Status: Planned**
 
-- Three-level chat matching.
-- Exact match before alternatives.
-- Avoid incorrect chat selection.
-- Clarification when multiple results are possible.
+- Preserve line-level OCR for labels and text.
+- Add word-level OCR bounding boxes for more precise targeting.
+- Expand target-relative selection (for example: right of, below, above, or second).
+- Extend existing UIA support rather than replacing it with repeated full-tree scans.
 
-### Phase 3 — Fast Command Router
+### Phase C — Voice command continuity
 **Status: Planned**
 
-- Direct routing for supported app commands.
-- Reduce unnecessary model requests.
-- Improve simple command responsiveness.
-- Preserve AI routing for complex requests.
+- Preserve speech remaining after an early command is recognized.
+- Execute the early command only once.
+- Continue processing the remaining utterance without losing its tail or duplicating the first action.
 
-### Phase 4 — Workflow Engine
+### Phase D — Focused UI automation and history
 **Status: Planned**
 
-- Saved workflow configuration.
-- Trigger phrase matching.
-- Sequential execution using existing actions.
-- Validation and execution status.
-- Cancellation and failure handling.
+- Prefer targeted UIA interaction for accessible buttons and search fields.
+- Add practical panel-specific scrolling where needed.
+- Introduce a lightweight action log that distinguishes requested, attempted, confirmed, failed and unverified actions.
+- Add conversational history lookup where appropriate.
 
-### Phase 5 — Workflow Studio GUI
-**Status: Planned**
+### Phase E — Hinglish transcription experiment
+**Status: Planned experiment**
 
-- Custom workflow creation.
-- Visual action library.
-- Step editor and ordering.
-- Application and folder configuration.
-- Playlist and media presets.
-- Save, test, edit and delete routines.
-- Workflow import and export.
+- Compare English-forced and automatic language detection on a repeatable set of 10 Hinglish test utterances.
+- Record transcription differences.
+- Do not change the production setting until the comparison supports doing so.
 
-### Phase 6 — Model Pipeline & Context
-**Status: Planned**
+### After the reliability cycle
 
-- Shared Ollama request helper.
-- Unified structured action protocol.
-- Context-aware follow-up commands.
-- Improved model lifecycle and resource management.
+The following remain longer-term development goals:
 
-### Phase 7 — Cross-PC Compatibility
-**Status: Planned**
+- Complete and test the workflow/routine engine.
+- Repair and validate the routine-building interaction.
+- Build **QWINA Workflow Studio**, a visual workflow editor.
+- Add a polished desktop GUI with configurable themes and a searchable command catalogue.
+- Add a guided setup / one-click dependency installation experience.
+- Improve cross-PC configuration, packaging and optional integrations.
 
-- Configurable application locations.
-- User-specific folder paths.
-- Different screen resolutions.
-- Different hardware configurations.
-- Portable workflow configurations.
-- Better installation and setup experience.
+The GUI and installer are future showcase goals, not current implemented features.
 
-### Phase 8 — Integrations & Expanded Ecosystem
-**Status: Future**
+## 🎨 Planned QWINA Workflow Studio
 
-- OBS integration.
-- More desktop application integrations.
-- Scheduled workflows.
-- Workflow sharing.
-- Optional remote access.
-- Expanded automation ecosystem.
+The intended GUI direction is a futuristic, anime-inspired but minimal desktop interface. The planned experience may include:
 
----
+- Workflow planner and task management.
+- Visual action library and step editor.
+- Create, rename, reorder, test and manage routines.
+- Searchable list of supported commands.
+- Settings for models, voice, applications and folders.
+- Multiple visual themes.
+- Guided installation and dependency checks.
 
-## 🔒 Local-First Philosophy & Reliability
+The exact framework and implementation approach will be selected during the GUI development phase. This interface is not part of the current audited Python prototype.
 
-QWINA is being developed around user control, local execution and predictable automation.
+## 🧰 Technology
 
-Core design principles:
+| Technology | Role |
+|---|---|
+| Python | Main application and automation logic |
+| Faster-Whisper | Speech recognition |
+| Ollama | Local model runtime |
+| Qwen-family models | Local language / vision model workflows |
+| pywinauto / Windows UI Automation | Accessible desktop controls |
+| Windows APIs | Window and system interaction |
+| OCR | Text extraction from the screen |
 
-- Local model support.
-- No paid API dependency in the core design.
-- Configurable automation routines.
-- Validated and allowlisted actions.
-- No arbitrary model-generated Python or PowerShell execution.
-- Explicit confirmation for sensitive actions.
-- Honest error reporting and execution verification.
-- Workflow configurations stored separately from source code.
+The exact model, package versions and hardware requirements should be documented against the release build before publishing an installer.
 
-Optional future integrations may require external services.
+## 🧪 Validation Policy
 
----
+QWINA uses separate labels for implementation and validation:
 
-## 🌍 Long-Term Vision
+- **In code:** a capability exists in the source.
+- **Partially implemented:** a foundation exists, but important behavior or integration is incomplete.
+- **Planned:** not yet implemented in the current build.
+- **PC-tested:** tested on the target Windows machine for the stated scenario.
+- **Unverified:** no reliable runtime result has been recorded.
 
-QWINA is intended to grow beyond a collection of hardcoded desktop commands.
+No fabricated accuracy percentages, benchmark scores or commercial feature-parity claims are used. Static syntax compilation is not a substitute for testing the microphone, models, Windows UI, applications and real user commands.
 
-The long-term vision is a customizable desktop automation platform where users can:
+## 🔒 Local-First Design Principles
 
-- Create their own automation routines.
-- Configure playlists, applications and system actions.
-- Build multi-step workflows without coding.
-- Reuse and share workflow configurations.
-- Adapt QWINA to their own Windows environment.
-- Use local AI when tasks genuinely need it.
-- Control their PC through natural voice and visual interaction.
+- Prefer local models and local Windows execution where practical.
+- Keep supported direct actions independent of unnecessary model inference.
+- Validate model-produced action data before execution.
+- Use allowlisted actions rather than arbitrary model-generated scripts.
+- Ask for confirmation before sensitive or high-impact actions.
+- Verify important outcomes instead of treating an input event as success.
+- Keep workflow definitions as data/configuration, not executable code.
 
-The goal is not simply to build an assistant for one developer's computer.
+Some optional integrations may depend on external applications or services.
 
-**The goal is to build an adaptable automation system for many users and many different PC setups.**
+## 📁 Repository Showcase
 
----
+The public repository is intended to document the project, its architecture, roadmap, branding and development progress. The proprietary application source is not included in this showcase unless explicitly authorized by the project owner.
 
-## 👨‍💻 Development
+Suggested repository layout:
 
-QWINA is an independent development project focused on exploring local AI, voice interfaces, vision and desktop automation.
-
-The project is actively evolving. Features, architecture and roadmap statuses may change as development and testing progress.
-
----
+```text
+QWINA/
+├── README.md
+├── LICENSE.txt
+├── index.html
+├── styles.css
+├── script.js
+└── assets/
+    ├── qwina-floral-banner.webp
+    ├── qwina-wordmark.webp
+    └── qwina-mark.svg
+```
 
 ## 🔐 License & Intellectual Property
 
-QWINA is a proprietary, closed-source software project developed and owned by KrispyArc.
+QWINA is proprietary software developed under the **KrispyArc** brand.
 
-The original source code, core architecture, internal implementation, branding and visual assets remain proprietary intellectual property.
+The project showcase, original branding, visual assets, documentation and proprietary implementation are protected by the accompanying `LICENSE.txt`. Viewing a public repository does not grant permission to copy, redistribute, modify or commercially exploit proprietary materials.
 
-QWINA is designed to provide extensive user-level customization through its graphical interface, including workflows, automation routines, playlist presets, application settings and user configurations.
-
-Users will be able to personalize and extend their QWINA experience through supported customization tools without requiring access to the proprietary source code.
-
-Access to QWINA's customization features does not grant permission to extract, reproduce, redistribute, reverse engineer where legally restricted, or commercially exploit its proprietary implementation.
-
-Third-party components remain subject to their respective licenses.
+Third-party libraries, models and tools remain subject to their own licenses and terms.
 
 **License:** Proprietary — All Rights Reserved.
+
+---
+
 <p align="center">
-  <strong>QWINA ✦</strong><br/>
+  <strong>QWINA ✦</strong><br>
   Your AI. Your PC. Your Rules.
 </p>
