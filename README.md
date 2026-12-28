@@ -29,7 +29,7 @@ QWINA is an actively developed personal prototype. The project distinguishes bet
 
 ## ⚡ Current Capabilities
 
-The following capabilities are represented in the audited `qwina_latest58.py` source. Their presence in code does **not** guarantee that every application, screen layout or command has been runtime-validated.
+The following capabilities are represented in the audited `Qwina-Latest70.py` source. Their presence in code does **not** guarantee that every application, screen layout or command has been runtime-validated.
 
 | Area | Current implementation |
 |---|---|
@@ -45,17 +45,22 @@ The following capabilities are represented in the audited `qwina_latest58.py` so
 | Media | Spotify search/playback and media controls |
 | Audio / system tools | Volume, brightness and other supported desktop utilities |
 | Routines | Existing routine loading/saving and step-execution foundations; builder and reliability gaps remain |
+| Writing mode | Dictation mode with transcript cleanup; say "command mode" to exit |
+| Chained commands | Multi-step commands in one utterance (then / phir), early command execution |
+| Grid mouse | Numbered screen grid with pick, back and chain selection |
+| Audio | Per-app / focus-based volume, background ducking while listening and speaking, brightness |
+| Extras | Reminders, Spotify playlists, chat-list reading, hotkey sequences, TTS replies, model switching |
 
 **Important:** “Implemented” means represented in the audited source. It is not a measured success rate or a claim of complete reliability.
 
 ## 🧭 Latest Source Audit
 
-A static audit was performed on `qwina_latest58.py`.
+A static audit was performed on `Qwina-Latest70.py`.
 
 | Audit item | Result |
 |---|---|
-| Source size | 2,920 lines |
-| Python functions | 135 |
+| Source size | 3,136 lines |
+| Python functions | 140+ |
 | Python syntax compilation | Passed |
 | Windows desktop runtime testing | Not completed as part of this audit |
 | Microphone / model / app integration testing | Not completed as part of this audit |

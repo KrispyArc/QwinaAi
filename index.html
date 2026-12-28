@@ -1,226 +1,39 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090817">
-  <meta name="description" content="QWINA is a local-first Windows desktop automation project combining voice recognition, local AI, screen understanding and native Windows control.">
-  <title>QWINA — Local-First AI Desktop Automation | KrispyArc</title>
-  <meta property="og:title" content="QWINA — Your AI. Your PC. Your Rules.">
-  <meta property="og:description" content="A local-first Windows desktop automation project by KrispyArc. Voice, vision, local AI and direct execution.">
-  <meta property="og:type" content="website">
-  <link rel="icon" type="image/svg+xml" href="assets/qwina-mark.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
-  <header class="site-header">
-    <a class="brand" href="#home" aria-label="QWINA home"><img class="brand-lockup" src="assets/qwina-wordmark.webp" alt="QWINA wordmark" /></a>
-    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span></button>
-    <nav class="nav-links" aria-label="Main navigation">
-      <a href="#about">About</a><a href="#features">Features</a><a href="#automation">Workflows</a><a href="#architecture">Architecture</a><a href="#insights">Insights</a><a href="#roadmap">Roadmap</a><a href="#docs">Docs</a>
-    </nav>
-    <a class="nav-cta" href="#status">Project status <span>↗</span></a>
-  </header>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QWINA — Your AI. Your PC. Your Rules.</title><meta name="description" content="QWINA is a local-first Windows desktop assistant combining voice, vision, local AI and native Windows automation. By KrispyArc.">
+<link rel="stylesheet" href="styles.css"></head><body>
+<header><a href="#top"><img src="assets/qwina-wordmark.webp" alt="QWINA"></a><nav><a href="#features">Features</a><a href="#how">How it works</a><a href="#commands">Commands</a><a href="#status">Status</a><a href="#roadmap">Roadmap</a></nav></header>
+<main id="top">
+<section class="hero"><p class="kicker">LOCAL-FIRST AI · VOICE · VISION · WINDOWS AUTOMATION</p>
+<img class="banner" src="assets/qwina-floral-banner.webp" alt="QWINA — Local-first AI, voice, vision and Windows automation">
+<h1>Your PC,<br><span>on your command.</span></h1>
+<p class="lede">QWINA (pronounced “Kuyna”) is a local-first Windows desktop assistant. Hold Right Shift, speak in English or Hinglish, and it opens apps, clicks what you see, controls media and runs routines — direct actions first, local AI only when needed.</p>
+<div class="actions"><a class="btn" href="#commands">Try the commands ↓</a><a class="btn ghost" href="#status">Current build: Latest70</a></div>
+<p class="meta">Active personal prototype · Windows 11 · Python · Proprietary showcase, not an installer</p></section>
 
-  <main>
-    <section class="hero section-wrap" id="home">
-      <div class="hero-copy">
-        <div class="eyebrow"><span class="pulse"></span> LOCAL-FIRST AI · DIRECT EXECUTION · VOICE · VISION</div><div class="hero-kana">A PERSONAL AI COMMAND SYSTEM <span>✦</span></div>
-        <h1>Your PC,<br><span class="gradient-text">on your</span><br>command.</h1>
-        <p class="hero-lede">Meet QWINA: a local-first desktop command system that blends direct Windows actions with local AI when a task needs language understanding, screen awareness or reasoning.</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#features">Explore QWINA <span>↓</span></a>
-          <a class="button button-quiet" href="#docs">Read developer docs <span>↗</span></a>
-        </div>
-        <div class="hero-meta"><span><i class="meta-dot green"></i> Active personal project</span><span><i class="meta-dot violet"></i> Windows · Python · Ollama</span></div>
-      </div>
-      <div class="hero-art command-visual" aria-label="QWINA command center interface concept">
-        <div class="visual-aura"></div><div class="visual-star star-a">✦</div><div class="visual-star star-b">✧</div>
-        <div class="command-window">
-          <div class="command-topbar"><div class="window-dots"><i></i><i></i><i></i></div><span>QWINA / COMMAND CENTER</span><b>LOCAL SESSION</b></div>
-          <div class="command-body">
-            <aside class="command-rail"><div class="rail-logo"><img src="assets/qwina-mark.svg" alt="QWINA symbol" /></div><span class="rail-active">⌘</span><span>◉</span><span>▦</span><span>⌁</span><div class="rail-bottom">⚙</div></aside>
-            <div class="command-main"><div class="command-heading"><div><small>PERSONAL DESKTOP OPERATOR</small><h3>Good to have you back.</h3></div><span class="online-indicator"><i></i> LOCAL MODE</span></div>
-              <div class="command-input"><span class="input-spark">✦</span><span>“Activate Studio Mode”</span><kbd>ENTER ↵</kbd></div>
-              <div class="command-metrics"><div><small>EXECUTION</small><b>HYBRID</b><em>Direct + AI</em></div><div><small>INTERFACE</small><b>VOICE</b><em>English / Hinglish</em></div><div><small>WORKFLOWS</small><b>READY TO BUILD</b><em>Studio planned</em></div></div>
-              <div class="activity-panel"><div class="activity-title"><b>Recent activity</b><span>CONCEPT PREVIEW</span></div><div class="activity-row"><i class="activity-check">✓</i><span>Direct app command</span><small>NO MODEL ROUTE*</small></div><div class="activity-row"><i class="activity-check">✓</i><span>Screen understanding</span><small>VISION ROUTE</small></div><div class="activity-row future-row"><i>✦</i><span>Custom workflow routine</span><small>PLANNED</small></div></div>
-            </div>
-          </div>
-        </div>
-        <div class="visual-caption"><span></span> QWINA brand artwork and interface concept <b>✦</b></div>
-        <div class="visual-footnote">*Illustrative interface mockup. Not a live application screenshot or performance claim.</div>
-      </div>
-    </section>
+<section id="features"><p class="kicker">01 / CAPABILITIES</p><h2>Built to <span>do</span>, not just chat.</h2><div class="grid" id="featureGrid"></div></section>
 
-    <section class="ticker" aria-label="Project keywords"><div>LOCAL AI <b>✦</b> VOICE INPUT <b>✦</b> SCREEN UNDERSTANDING <b>✦</b> WINDOWS AUTOMATION <b>✦</b> PERSONAL WORKFLOWS <b>✦</b> LOCAL AI <b>✦</b> VOICE INPUT <b>✦</b> SCREEN UNDERSTANDING <b>✦</b> WINDOWS AUTOMATION <b>✦</b></div></section>
+<section id="how"><p class="kicker">02 / HOW IT WORKS</p><h2>Four routes. <span>Fastest first.</span></h2>
+<div class="grid">
+<article class="box"><b class="route">DIRECT</b><h3>Direct Windows action</h3><p>Predictable commands run as plain Python/Windows actions. No model load, no waiting.</p></article>
+<article class="box"><b class="route">UIA</b><h3>UI Automation</h3><p>Accessible buttons and fields are controlled through Windows UI Automation where available.</p></article>
+<article class="box"><b class="route">OCR + VISION</b><h3>Screen understanding</h3><p>Windows OCR finds text on screen for tap-on-text; a vision model helps when layout matters.</p></article>
+<article class="box"><b class="route">LOCAL AI</b><h3>Local language model</h3><p>Qwen VL 4B via Ollama interprets complex requests locally. Hinglish is normalized first — <i>kholo</i> = open, <i>band</i> = close, <i>awaz</i> = volume.</p></article>
+</div></section>
 
-    <section class="section-wrap section-block" id="about">
-      <div class="section-heading"><div><span class="section-kicker">01 / THE PROJECT</span><h2>Meet <span class="gradient-text">QWINA</span></h2></div><p>A custom desktop-assistant project focused on practical computer control, not just conversation.</p></div>
-      <div class="about-grid">
-        <article class="glass-card about-main"><div class="card-icon">✧</div><h3>A personal AI computer operator</h3><p>QWINA connects speech recognition, a local vision-language model and Windows automation. The goal is to translate natural language into controlled, verifiable desktop actions.</p><p class="muted">It is an actively developed personal prototype. Capabilities listed as implemented are present in the project code; real-world reliability is still being tested.</p></article>
-        <article class="glass-card stat-card"><span class="stat-symbol">⌘</span><strong>Local-first</strong><p>Designed around locally running models and local Windows workflows.</p></article>
-        <article class="glass-card stat-card"><span class="stat-symbol">◉</span><strong>Voice + Vision</strong><p>Speech input paired with screen understanding and UI automation.</p></article>
-      </div>
-    </section>
+<section id="commands"><p class="kicker">03 / VOICE COMMANDS</p><h2>Speak naturally. <span>English or Hinglish.</span></h2>
+<p class="lede">Hinglish is a Hindi + English mix. Every example below shows the Hinglish command with its English meaning. Click one to see its execution route. <small>(Illustrative)</small></p>
+<div class="console box"><div class="console-top">QWINA / COMMAND LINE <span>LOCAL SESSION</span></div><p id="consoleOut">“Spotify kholo” — Open Spotify<br><b>Route: DIRECT</b></p></div>
+<div class="grid" id="commandGrid"></div></section>
 
-    <section class="section-wrap section-block" id="status">
-      <div class="section-heading"><div><span class="section-kicker">02 / DEVELOPMENT STATUS</span><h2>Progress, <span class="gradient-text">without the hype.</span></h2></div><p>Latest source review separates code presence, known gaps, planned fixes and real PC validation.</p></div>
-      <div class="status-layout">
-        <article class="glass-card status-card">
-          <div class="status-top"><div><span class="status-label"><i class="meta-dot amber"></i> CURRENT BUILD</span><h3>Core prototype audited</h3></div><span class="status-chip">HARDENING NEXT</span></div>
-          <div class="status-row"><span>Latest audited source</span><b class="state-pill state-built">latest58 · 2,920 lines</b></div>
-          <div class="status-row"><span>Python syntax compilation</span><b class="state-pill state-built">Passed</b></div>
-          <div class="status-row"><span>Windows runtime validation</span><b class="state-pill state-pending">Not completed</b></div>
-          <div class="status-note"><strong>Audit boundary:</strong> Static source inspection and syntax compilation were completed. Microphone, Ollama, OCR, Windows UI and application behavior still require target-PC testing.</div>
-        </article>
-        <article class="glass-card status-list">
-          <h3>Reliability issues identified</h3>
-          <ul class="check-list">
-            <li class="todo"><span class="pending-mark">○</span><div><b>Vision click guard</b><small>Make found=false stop the generic visual-click path, even if coordinates are present.</small></div></li>
-            <li class="todo"><span class="pending-mark">○</span><div><b>Positional targeting</b><small>Do not discard a requested positional constraint when it produces no candidates.</small></div></li>
-            <li class="todo"><span class="pending-mark">○</span><div><b>OCR recovery</b><small>Retry OCR initialization after failure instead of disabling it permanently.</small></div></li>
-            <li class="todo"><span class="pending-mark">○</span><div><b>Routine JSON safety</b><small>Add backup and safer atomic saving before relying on routine persistence.</small></div></li>
-            <li class="todo"><span class="pending-mark">○</span><div><b>Voice tail preservation</b><small>Keep the rest of an utterance after an early command is executed.</small></div></li>
-            <li class="todo"><span class="pending-mark">○</span><div><b>Regression testing</b><small>Run repeatable tests on the target Windows PC after fixes.</small></div></li>
-          </ul>
-        </article>
-      </div>
-      <p class="fine-print">These are findings and next actions from a static audit of qwina_latest58.py. They are not represented as completed fixes or measured performance results.</p>
-    </section>
+<section id="status"><p class="kicker">04 / CURRENT BUILD</p><h2>Progress, <span>without the hype.</span></h2><div class="grid">
+<article class="box"><span class="pill incode">IN CODE</span><h3>Latest70 · 3,136 lines</h3><p>Current build snapshot, up from the previous latest58 audit (2,920 lines). Presence in code is not a reliability claim.</p></article>
+<article class="box"><span class="pill testing">PC TESTING</span><h3>Reliability hardening</h3><p>Vision click guard, positional targeting fallback, OCR retry, routine JSON backup, voice-tail preservation.</p></article>
+<article class="box"><span class="pill expanding">EXPANDING</span><h3>Routines &amp; targeting</h3><p>Routine engine, word-level OCR boxes, target-relative selection (right of / below / second).</p></article>
+<article class="box"><span class="pill planned">PLANNED</span><h3>Workflow Studio GUI</h3><p>Visual workflow editor, command catalogue, themes and guided setup. Not part of the current build.</p></article>
+</div></section>
 
-    <section class="section-wrap section-block insights-section" id="insights">
-      <div class="section-heading"><div><span class="section-kicker">03 / PROJECT TELEMETRY</span><h2>The build, <span class="gradient-text">at a glance.</span></h2></div><p>A transparent snapshot of the next engineering cycle. These are work stages, not completion percentages.</p></div>
-      <div class="insights-grid">
-        <article class="glass-card chart-card">
-          <div class="chart-title"><div><span class="section-kicker">RELIABILITY CYCLE</span><h3>Five focused phases</h3></div><span class="chart-live"><i></i> AUDIT-DRIVEN PLAN</span></div>
-          <div class="milestone-bars">
-            <div class="milestone-bar"><div><span>A / Reliability hardening</span><b>FIRST</b></div><div class="bar-track"><i class="bar-now"></i></div></div>
-            <div class="milestone-bar"><div><span>B / OCR + relative targeting</span><b>NEXT</b></div><div class="bar-track"><i class="bar-plan"></i></div></div>
-            <div class="milestone-bar"><div><span>C / Voice continuity</span><b>PLANNED</b></div><div class="bar-track"><i class="bar-plan"></i></div></div>
-            <div class="milestone-bar"><div><span>D / UIA + action history</span><b>PLANNED</b></div><div class="bar-track"><i class="bar-plan"></i></div></div>
-            <div class="milestone-bar"><div><span>E / Language experiment</span><b>PLANNED</b></div><div class="bar-track"><i class="bar-future"></i></div></div>
-          </div>
-          <p class="chart-footnote">Sequence reflects the agreed implementation order. No phase is marked complete by this roadmap.</p>
-        </article>
-        <article class="glass-card chart-card milestone-card">
-          <div class="chart-title"><div><span class="section-kicker">AFTER RELIABILITY</span><h3>Longer-term direction</h3></div><span class="queue-count">NEXT <small>BUILD CYCLE</small></span></div>
-          <p class="bar-explainer">Future showcase goals — not current application features.</p>
-          <div class="milestone-bars">
-            <div class="milestone-bar"><div><span>Workflow engine completion</span><b>PLANNED</b></div><div class="bar-track"><i class="bar-plan"></i></div></div>
-            <div class="milestone-bar"><div><span>Workflow Studio GUI</span><b>PLANNED</b></div><div class="bar-track"><i class="bar-plan"></i></div></div>
-            <div class="milestone-bar"><div><span>Command catalogue + themes</span><b>PLANNED</b></div><div class="bar-track"><i class="bar-plan"></i></div></div>
-            <div class="milestone-bar"><div><span>Guided setup / installer</span><b>PLANNED</b></div><div class="bar-track"><i class="bar-plan"></i></div></div>
-            <div class="milestone-bar"><div><span>Cross-PC packaging</span><b>FUTURE</b></div><div class="bar-track"><i class="bar-future"></i></div></div>
-          </div>
-        </article>
-      </div>
-      <div class="telemetry-note"><span>✦</span><p><b>Honest progress rule:</b> source presence, partial implementation, PC validation and future plans are tracked separately. No invented percentages, benchmark scores or feature-parity claims.</p></div>
-    </section>
-
-    <section class="section-wrap section-block" id="features">
-      <div class="section-heading"><div><span class="section-kicker">04 / CAPABILITIES</span><h2>Built to <span class="gradient-text">take action.</span></h2></div><p>These are capabilities represented in the current prototype code. Their reliability and edge cases remain under evaluation.</p></div>
-      <div class="feature-grid">
-        <article class="glass-card feature-card"><span class="feature-icon">⌁</span><h3>Voice commands</h3><p>Right-Shift push-to-talk with Faster-Whisper speech recognition.</p><span class="feature-tag implemented">IN CODE</span></article>
-        <article class="glass-card feature-card"><span class="feature-icon">◉</span><h3>Screen understanding</h3><p>Windows UI Automation, Windows OCR and vision-model screenshot analysis are present; reliability gaps are being addressed.</p><span class="feature-tag implemented">IN CODE</span></article>
-        <article class="glass-card feature-card"><span class="feature-icon">▣</span><h3>Windows control</h3><p>Launch and focus apps, navigate desktop UI and use common keyboard actions.</p><span class="feature-tag implemented">IN CODE</span></article>
-        <article class="glass-card feature-card"><span class="feature-icon">♫</span><h3>Spotify workflows</h3><p>Search and playback controls, playlists, volume and per-app volume handling.</p><span class="feature-tag implemented">IN CODE</span></article>
-        <article class="glass-card feature-card"><span class="feature-icon">⌘</span><h3>Browser actions</h3><p>Edge tabs, search, site navigation, zoom, scrolling and common controls.</p><span class="feature-tag implemented">IN CODE</span></article>
-        <article class="glass-card feature-card"><span class="feature-icon">⏱</span><h3>Desktop utilities</h3><p>Reminders, time, battery, clipboard, screenshots and multi-step commands.</p><span class="feature-tag implemented">IN CODE</span></article>
-        <article class="glass-card feature-card"><span class="feature-icon">▦</span><h3>Grid-based visual control</h3><p>Numbered screen grids and pointer-relative selection are present. More general target-relative selection is planned.</p><span class="feature-tag implemented">IN CODE</span></article>
-        <article class="glass-card feature-card"><span class="feature-icon">文</span><h3>Hinglish commands</h3><p>Hinglish command normalization exists. Whisper transcription currently specifies English; automatic-language behavior is a planned comparison.</p><span class="feature-tag implemented">IN CODE</span></article>
-        <article class="glass-card feature-card"><span class="feature-icon">◈</span><h3>On-demand model unloading</h3><p>“Unload Qwen” releases the local vision model from GPU memory while the voice assistant remains available.</p><span class="feature-tag implemented">IN CODE</span></article>
-        <article class="glass-card feature-card"><span class="feature-icon">⇢</span><h3>Routine foundations</h3><p>Routine loading, saving and action-step foundations exist. The routine-building path and persistence safeguards need further work.</p><span class="feature-tag pending-tag">PARTIAL</span></article>
-      </div>
-    </section>
-
-    <section class="section-wrap section-block" id="automation">
-      <div class="section-heading"><div><span class="section-kicker">05 / THE AUTOMATION SYSTEM</span><h2>Smart when needed. <span class="gradient-text">Direct by default.</span></h2></div><p>QWINA is being designed around hybrid execution: supported everyday commands should not need an LLM request for every action.</p></div>
-      <div class="hybrid-grid">
-        <article class="glass-card hybrid-card"><span class="hybrid-number">01 / DIRECT</span><div class="hybrid-icon">⌘</div><h3>Direct Command Engine</h3><p>Known actions such as opening or focusing supported apps can use normal Python and Windows functions instead of loading a reasoning model for every request.</p><span class="feature-tag implemented">EXISTING FOUNDATION IN CODE</span></article>
-        <article class="glass-card hybrid-card"><span class="hybrid-number">02 / SEQUENCES</span><div class="hybrid-icon">⇢</div><h3>Multi-step Workflows</h3><p>Combine supported actions into one routine. A future Studio Mode could open Discord, Spotify, OBS and a user-selected project folder with one trigger.</p><span class="feature-tag planned">SAVED WORKFLOW ENGINE PLANNED</span></article>
-        <article class="glass-card hybrid-card"><span class="hybrid-number">03 / CUSTOMIZE</span><div class="hybrid-icon">▤</div><h3>Workflow Studio GUI</h3><p>A planned visual editor will let users create, rename, reorder, configure and test routines without editing QWINA's Python source.</p><span class="feature-tag planned">PLANNED</span></article>
-      </div>
-      <div class="workflow-example glass-card"><div><span class="section-kicker">ILLUSTRATIVE FUTURE ROUTINE</span><h3>“Activate Studio Mode”</h3><p>One phrase can eventually launch a user-configured sequence.</p></div>
-      <ol class="workflow-steps"><li><span>01</span> Open Discord</li><li><span>02</span> Open Spotify</li><li><span>03</span> Launch OBS Studio</li><li><span>04</span> Open the selected project folder</li><li><span>05</span> Apply configured audio settings</li></ol>
-      <p class="workflow-note">Illustrative future workflow, not a claim that saved routines or the visual editor are already implemented. Direct actions can avoid model inference when a supported direct route exists; Windows and applications still use system resources.</p></div>
-    </section>
-
-    <section class="section-wrap section-block" id="architecture">
-      <div class="section-heading"><div><span class="section-kicker">06 / SYSTEM DESIGN</span><h2>How the <span class="gradient-text">pipeline works.</span></h2></div><p>Supported direct commands can bypass model inference. UIA, OCR, vision and local AI are selected when the task requires them.</p></div>
-      <div class="architecture glass-card">
-        <div class="architecture-flow">
-          <div class="flow-node"><span>01</span><b>Push-to-talk</b><small>Right Shift</small></div><i>↓</i>
-          <div class="flow-node"><span>02</span><b>Speech recognition</b><small>Faster-Whisper</small></div><i>↓</i>
-          <div class="flow-node brain-node"><span>03</span><b>Command routing</b><small>Direct path first · AI when needed</small></div><i>↓</i>
-          <div class="flow-branches">
-            <div class="flow-node branch"><span>04A</span><b>Direct functions</b><small>Known app actions</small></div>
-            <div class="flow-node branch"><span>04B</span><b>Windows UIA</b><small>Accessible controls</small></div>
-            <div class="flow-node branch"><span>04C</span><b>OCR / Vision</b><small>Screen understanding</small></div>
-            <div class="flow-node branch"><span>04D</span><b>Local AI</b><small>Ollama when needed</small></div>
-          </div>
-          <i>↓</i><div class="flow-node verify-node"><span>05</span><b>Execute & verify</b><small>Check the result · handle errors</small></div>
-        </div>
-        <div class="architecture-aside"><span class="section-kicker">DESIGN PRINCIPLES</span><h3>Predictable before clever.</h3><ul><li>Prefer explicit functions for known tasks.</li><li>Use UI Automation when accessible controls exist.</li><li>Use vision when UIA is unavailable or insufficient.</li><li>Validate model output before taking action.</li><li>Require confirmation for high-impact actions.</li></ul><div class="callout">Workflow files are configuration, not code. Only validated, allowlisted actions should run; never execute arbitrary model-generated scripts.</div></div>
-      </div>
-    </section>
-
-    <section class="section-wrap section-block" id="roadmap">
-      <div class="section-heading"><div><span class="section-kicker">07 / WHAT'S NEXT</span><h2>The <span class="gradient-text">roadmap.</span></h2></div><p>Reliability comes before expansion. Every phase is marked as planned until its implementation and tests are recorded.</p></div>
-      <div class="roadmap">
-        <article class="roadmap-item current"><div class="roadmap-marker">A</div><div class="roadmap-content glass-card"><div class="roadmap-head"><h3>Reliability hardening</h3><span class="feature-tag pending-tag">CURRENT PRIORITY</span></div><p>Fix the visual found=false guard, positional fallback, OCR retry behavior and routine JSON backup / atomic saving.</p></div></article>
-        <article class="roadmap-item"><div class="roadmap-marker">B</div><div class="roadmap-content glass-card"><div class="roadmap-head"><h3>OCR precision + relative targeting</h3><span class="feature-tag planned">PLANNED</span></div><p>Keep line OCR, add word-level boxes and expand relative selection such as right of, below, above and ordinal targets.</p></div></article>
-        <article class="roadmap-item"><div class="roadmap-marker">C</div><div class="roadmap-content glass-card"><div class="roadmap-head"><h3>Voice command continuity</h3><span class="feature-tag planned">PLANNED</span></div><p>Execute a recognized early command once, preserve the remaining speech and process the rest of the utterance without dropping its tail.</p></div></article>
-        <article class="roadmap-item"><div class="roadmap-marker">D</div><div class="roadmap-content glass-card"><div class="roadmap-head"><h3>Focused UIA + action history</h3><span class="feature-tag planned">PLANNED</span></div><p>Prioritize targeted UIA controls, add practical panel-specific scrolling and keep a lightweight log of requested, attempted and verified actions.</p></div></article>
-        <article class="roadmap-item"><div class="roadmap-marker">E</div><div class="roadmap-content glass-card"><div class="roadmap-head"><h3>Hinglish language experiment</h3><span class="feature-tag planned">PLANNED EXPERIMENT</span></div><p>Compare English-forced and automatic Whisper detection on 10 Hinglish utterances before deciding whether to change production behavior.</p></div></article>
-        <article class="roadmap-item"><div class="roadmap-marker">06</div><div class="roadmap-content glass-card"><div class="roadmap-head"><h3>Workflow engine completion</h3><span class="feature-tag planned">LATER</span></div><p>Repair and validate routine-building, strengthen persistence, and complete predictable execution, cancellation and status reporting.</p></div></article>
-        <article class="roadmap-item"><div class="roadmap-marker">07</div><div class="roadmap-content glass-card"><div class="roadmap-head"><h3>QWINA Workflow Studio GUI</h3><span class="feature-tag planned">LATER</span></div><p>Build a futuristic, anime-inspired but minimal interface with a workflow planner, task management, searchable command catalogue and configurable themes.</p></div></article>
-        <article class="roadmap-item"><div class="roadmap-marker">08</div><div class="roadmap-content glass-card"><div class="roadmap-head"><h3>Guided setup + cross-PC packaging</h3><span class="feature-tag future">FUTURE</span></div><p>Explore dependency checks, guided installation, user-specific configuration and packaging for different Windows systems.</p></div></article>
-      </div>
-    </section>
-
-    <section class="section-wrap section-block" id="stack">
-      <div class="section-heading"><div><span class="section-kicker">08 / TECHNOLOGY</span><h2>The <span class="gradient-text">toolkit.</span></h2></div><p>Technologies represented in the current project. Exact model and package versions may vary by configuration.</p></div>
-      <div class="stack-grid">
-        <div class="glass-card stack-item"><span class="stack-logo python">Py</span><div><b>Python</b><small>Core application & automation</small></div></div>
-        <div class="glass-card stack-item"><span class="stack-logo ollama">◉</span><div><b>Ollama</b><small>Local model runtime</small></div></div>
-        <div class="glass-card stack-item"><span class="stack-logo qwen">✧</span><div><b>Qwen-family models</b><small>Local language / vision workflows</small></div></div>
-        <div class="glass-card stack-item"><span class="stack-logo whisper">▥</span><div><b>Faster-Whisper</b><small>Speech recognition</small></div></div>
-        <div class="glass-card stack-item"><span class="stack-logo windows">⊞</span><div><b>Windows UI Automation</b><small>Desktop interaction</small></div></div>
-      </div>
-    </section>
-
-    <section class="section-wrap section-block" id="docs">
-      <div class="section-heading"><div><span class="section-kicker">09 / DEVELOPER NOTES</span><h2>Build notes & <span class="gradient-text">documentation.</span></h2></div><p>A starting point for contributors, testers and anyone curious about the engineering.</p></div>
-      <div class="docs-grid">
-        <article class="glass-card docs-card"><span class="docs-number">A / SETUP</span><h3>Environment</h3><p>QWINA is developed for Windows with Python, Ollama and locally hosted models. Exact package versions and installation commands should be documented from the current working environment before publishing.</p><a href="README.md">Read repository README ↗</a></article>
-        <article class="glass-card docs-card"><span class="docs-number">B / TESTING</span><h3>Validation checklist</h3><ul class="simple-list"><li>Test WhatsApp / Discord recognition and matching paths.</li><li>Verify UIA and cached paths avoid unnecessary screen captures.</li><li>Test exact, similar and ambiguous target names.</li><li>Test positional constraints and ordinal selection.</li><li>Test short, long and quiet voice commands.</li><li>Check early-command execution preserves the remaining speech without duplicate actions.</li><li>Run Spotify, browser, OCR, UIA, voice and desktop regression checks.</li></ul></article>
-        <article class="glass-card docs-card"><span class="docs-number">C / SAFETY</span><h3>Execution principles</h3><p>Model output should be treated as untrusted input. Use allowlisted actions, validate arguments, keep user confirmation for sensitive operations and verify execution rather than assuming success.</p><a href="#architecture">View architecture ↑</a></article>
-      </div>
-    </section>
-
-    <section class="section-wrap section-block gallery-section" id="gallery">
-      <div class="section-heading"><div><span class="section-kicker">10 / PROJECT GALLERY</span><h2>Inside the <span class="gradient-text">workbench.</span></h2></div><p>Original brand artwork is included. Add real application screenshots and demo clips only after the relevant behavior has been validated.</p></div>
-      <div class="gallery-grid">
-        <figure class="gallery-real gallery-large"><img src="assets/qwina-wordmark.webp" alt="Original QWINA floral purple project artwork"><figcaption><b>QWINA — Original artwork</b><small>Project identity and atmosphere</small></figcaption></figure>
-        <div class="gallery-placeholder"><div class="gallery-cross">＋</div><b>QWINA desktop demo</b><small>Real application capture pending</small></div>
-        <div class="gallery-placeholder"><div class="gallery-cross">＋</div><b>Voice interaction</b><small>Capture pending</small></div>
-        <div class="gallery-placeholder"><div class="gallery-cross">＋</div><b>Vision / UIA workflow</b><small>Capture pending</small></div>
-      </div>
-    </section>
-
-    <section class="closing section-wrap">
-      <div class="closing-orb">Q</div><span class="section-kicker">A PERSONAL PROJECT, BUILT IN PUBLIC</span>
-      <h2>Not just an AI that talks.<br><span class="gradient-text">An AI that can work with you.</span></h2>
-      <p>QWINA is a work in progress. The latest static audit covered 2,920 lines and 135 functions; syntax compilation passed, while target-PC runtime testing remains outstanding.</p>
-      <a class="button button-primary" href="#home">Back to top ↑</a>
-    </section>
-  </main>
-
-  <footer class="site-footer"><a class="brand" href="#home"><img class="brand-lockup footer-lockup" src="assets/qwina-wordmark.webp" alt="QWINA wordmark" /></a><span>Built one phase at a time · <b class="creator-mark">KRISPYARC</b></span><span class="footer-note">Independent personal project · Not affiliated with model vendors.</span></footer>
-  <script src="script.js"></script>
-</body>
-</html>
+<section id="roadmap"><p class="kicker">05 / ROADMAP</p><h2>Reliability <span>before features.</span></h2><div class="grid" id="roadGrid"></div>
+<p class="tech">PYTHON · FASTER-WHISPER · OLLAMA · QWEN VL 4B · WINDOWS OCR · PYWINAUTO / UIA · WINDOWS APIS</p></section>
+</main>
+<footer><img src="assets/qwina-wordmark.webp" alt="QWINA"><p><b>QWINA ✦</b> — Your AI. Your PC. Your Rules.<br>An independent project by <b>KrispyArc</b>. Proprietary — all rights reserved. This site is a project showcase, not the application or an installer.</p></footer>
+<script src="script.js"></script></body></html>
