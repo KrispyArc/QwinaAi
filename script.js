@@ -1,30 +1,83 @@
-const features=[
-["IN CODE","incode","Voice control","Right Shift push-to-talk with Faster-Whisper. English and Hinglish commands, normalized before execution."],
-["IN CODE","incode","Tap-on-text","Say “tap on Gmail” — OCR finds the text on screen and clicks it. Multiple matches? QWINA asks which one: left side or right side."],
-["IN CODE","incode","Universal app control","Open, focus, close, minimize and maximize apps, drives and folders — including apps found through universal Start lookup."],
-["IN CODE","incode","Browser & media","Tabs, zoom to an exact percent, scrolling, search, YouTube toggle, Spotify search and playlists."],
-["IN CODE","incode","Focus-based volume","Per-app volume for the app you are using, background audio ducking while listening and speaking, plus brightness."],
-["IN CODE","incode","Writing mode","Dictate anywhere with transcript cleanup. Say “command mode” to switch back to commands."],
-["IN CODE","incode","Chained commands","Multi-step commands in one breath, with early execution while you keep speaking."],
-["IN CODE","incode","Grid mouse & keyboard","Numbered screen grid with pick/back/chain, pointer-relative selection, hotkey sequences by voice."],
-["EXPANDING","expanding","Routines","Study Mode and saved routines exist; the builder and reliability work are still expanding."],
-["IN CODE","incode","Everyday extras","Reminders, chat-list reading, screen reading, voice replies, snapshots and model switching."]];
-document.getElementById('featureGrid').innerHTML=features.map(f=>`<article class="box"><span class="pill ${f[1]}">${f[0]}</span><h3>${f[2]}</h3><p>${f[3]}</p></article>`).join('');
 
-const commands=[
-["Spotify kholo","Open Spotify","DIRECT"],["tap on Gmail","Click the word Gmail on screen","OCR + VISION"],
-["left side wala","The one on the left side","OCR · DISAMBIGUATION"],["awaz badhao","Turn the volume up","DIRECT"],
-["zoom 125 percent","Zoom the page to 125%","DIRECT"],["study mode chalu karo","Start study mode","ROUTINE"],
-["Discord kholo phir Spotify chalao","Open Discord, then play Spotify","CHAINED · DIRECT"],["writing mode","Start dictation mode","DIRECT"],
-["band karo","Close it","DIRECT"]];
-const out=document.getElementById('consoleOut');
-document.getElementById('commandGrid').innerHTML=commands.map((c,i)=>`<button class="box cmdbox" data-i="${i}"><span class="tag">SAY THIS</span><span class="cmd">“${c[0]}”</span><span class="mean">${c[1]}</span></button>`).join('');
-document.querySelectorAll('.cmdbox').forEach(b=>b.onclick=()=>{document.querySelectorAll('.cmdbox').forEach(x=>x.classList.remove('active'));b.classList.add('active');const c=commands[b.dataset.i];out.innerHTML=`“${c[0]}” — ${c[1]}<br><b>Route: ${c[2]}</b>`;});
+import React, {useMemo, useRef} from 'react';
+import {createRoot} from 'react-dom/client';
+import {Canvas, useFrame} from '@react-three/fiber';
+import * as THREE from 'three';
+import htm from 'htm';
+const html = htm.bind(React.createElement);
 
-const road=[["A","Reliability hardening","TESTING","testing","Click guards, OCR retry, safer routine saving, voice-tail preservation."],
-["B","OCR + relative targeting","PLANNED","planned","Word-level OCR boxes and target-relative selection."],
-["C","Voice continuity","PLANNED","planned","Keep the rest of an utterance after an early command runs."],
-["D","UIA + action history","PLANNED","planned","Focused UI Automation and a searchable action log."],
-["E","Hinglish experiment","PLANNED","planned","Compare transcription settings on repeatable Hinglish tests."],
-["F","Workflow Studio","PLANNED","planned","Visual routine editor, themes and guided setup."]];
-document.getElementById('roadGrid').innerHTML=road.map(r=>`<article class="box"><span class="pill ${r[3]}">PHASE ${r[0]} · ${r[2]}</span><h3>${r[1]}</h3><p>${r[4]}</p></article>`).join('');
+/* Lotus made of light: parametric petal outlines, slowly breathing.
+   React Three Fiber renders it; the poster underneath is the fallback. */
+function lotusObject(){
+  const group = new THREE.Group();
+  const mat = new THREE.LineBasicMaterial({color:0xb794ff, transparent:true, opacity:.55, blending:THREE.AdditiveBlending});
+  const mat2 = new THREE.LineBasicMaterial({color:0x7dd3fc, transparent:true, opacity:.28, blending:THREE.AdditiveBlending});
+  const petal = (len, wid, lift) => {
+    const pts=[];
+    for(let i=0;i<=40;i++){const t=i/40, a=Math.PI*t;
+      pts.push(new THREE.Vector3(Math.sin(a)*wid, Math.sin(a)*lift + t*len*.35, t*len));}
+    for(let i=40;i>=0;i--){const t=i/40, a=Math.PI*t;
+      pts.push(new THREE.Vector3(-Math.sin(a)*wid, Math.sin(a)*lift + t*len*.35, t*len));}
+    return new THREE.BufferGeometry().setFromPoints(pts);
+  };
+  const rings=[[8,1.55,.42,.30,.95],[6,1.15,.34,.55,.55],[5,.72,.24,.72,.25]];
+  rings.forEach(([count,len,wid,lift,tilt],r)=>{
+    for(let i=0;i<count;i++){
+      const line=new THREE.Line(petal(len,wid,lift), r%2?mat2:mat);
+      const holder=new THREE.Group();
+      line.rotation.x=tilt; holder.add(line);
+      holder.rotation.y=(i/count)*Math.PI*2 + r*.35;
+      group.add(holder);
+    }
+  });
+  const starGeo=new THREE.BufferGeometry();
+  const pos=new Float32Array(600*3);
+  for(let i=0;i<600;i++){pos[i*3]=(Math.random()-.5)*14;pos[i*3+1]=(Math.random()-.5)*8;pos[i*3+2]=-2-Math.random()*5;}
+  starGeo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  group.add(new THREE.Points(starGeo,new THREE.PointsMaterial({color:0xcdb8ff,size:.025,transparent:true,opacity:.8})));
+  group.position.y=-.55; group.rotation.x=.55;
+  return group;
+}
+function Lotus(){
+  const obj=useMemo(lotusObject,[]);
+  const ref=useRef();
+  useFrame(({clock,pointer})=>{
+    const t=clock.elapsedTime;
+    if(!ref.current) return;
+    ref.current.rotation.y=t*.12 + pointer.x*.35;
+    ref.current.rotation.x=.55 + pointer.y*.12;
+    const s=1+Math.sin(t*1.4)*.035; ref.current.scale.set(s,s,s);
+  });
+  return html`<primitive ref=${ref} object=${obj}/>`;
+}
+const mount=document.getElementById('lotus3d');
+if(mount && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+  try{
+    createRoot(mount).render(html`<${Canvas} camera=${{position:[0,1.1,5.2],fov:45}} dpr=${[1,1.75]} gl=${{alpha:true,antialias:true}}>
+      <${Lotus}/></${Canvas}>`);
+  }catch(e){ mount.remove(); }
+}
+
+/* Command examples */
+const COMMANDS=[
+ ['Spotify kholo','Open Spotify','DIRECT — no model load'],
+ ['Sukoon playlist chalao','Play the sukoon playlist','DIRECT — playlist intent'],
+ ['Tap on gmail','Click the word “gmail” on screen','OCR — exact text box'],
+ ['Click on the green circle','Click by colour and shape','COLOUR — no model call'],
+ ['Study mode','Class tab, Discord, Spotify, notes folder','ROUTINE — JSON steps'],
+ ['Writing mode','Dictate instead of commanding','DICTATION — cleanup only'],
+ ['Pause Spotify','Pause, not toggle','DIRECT — separate intent'],
+ ['Neeche wala button dabao','Press the button below','OCR + position'],
+];
+const box=document.getElementById('cmds');
+COMMANDS.forEach(([cmd,en,route],i)=>{
+  const b=document.createElement('button'); b.textContent='“'+cmd+'”';
+  if(i===0)b.classList.add('on');
+  b.onclick=()=>{
+    box.querySelectorAll('button').forEach(x=>x.classList.remove('on')); b.classList.add('on');
+    document.getElementById('cmdOut').textContent='“'+cmd+'”';
+    document.getElementById('cmdEn').textContent=en;
+    document.getElementById('cmdRoute').textContent='Route: '+route;
+  };
+  box.appendChild(b);
+});

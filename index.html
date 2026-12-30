@@ -1,39 +1,104 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>QWINA — Your AI. Your PC. Your Rules.</title><meta name="description" content="QWINA is a local-first Windows desktop assistant combining voice, vision, local AI and native Windows automation. By KrispyArc.">
-<link rel="stylesheet" href="styles.css"></head><body>
-<header><a href="#top"><img src="assets/qwina-wordmark.webp" alt="QWINA"></a><nav><a href="#features">Features</a><a href="#how">How it works</a><a href="#commands">Commands</a><a href="#status">Status</a><a href="#roadmap">Roadmap</a></nav></header>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QWINA — something is listening.</title>
+<meta name="description" content="QWINA is a local-first Windows voice assistant. Hold Right Shift, speak English or Hinglish, and your PC does the work.">
+<link rel="icon" href="qwina-lotus-poster.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">{"imports":{
+"react":"https://esm.sh/react@18.3.1",
+"react-dom":"https://esm.sh/react-dom@18.3.1",
+"react-dom/client":"https://esm.sh/react-dom@18.3.1/client",
+"three":"https://esm.sh/three@0.169.0",
+"@react-three/fiber":"https://esm.sh/@react-three/fiber@8.17.10?external=react,react-dom,three",
+"htm":"https://esm.sh/htm@3.1.1"
+}}</script>
+</head><body>
+<header class="nav">
+  <a class="brand" href="#top">Q W I N A</a>
+  <nav><a href="#does">What it does</a><a href="#commands">Commands</a><a href="#orb">Lotus Orb</a><a href="#roadmap">Roadmap</a></nav>
+  <span class="build">Latest81 · PC-tested</span>
+</header>
+
 <main id="top">
-<section class="hero"><p class="kicker">LOCAL-FIRST AI · VOICE · VISION · WINDOWS AUTOMATION</p>
-<img class="banner" src="assets/qwina-floral-banner.webp" alt="QWINA — Local-first AI, voice, vision and Windows automation">
-<h1>Your PC,<br><span>on your command.</span></h1>
-<p class="lede">QWINA (pronounced “Kuyna”) is a local-first Windows desktop assistant. Hold Right Shift, speak in English or Hinglish, and it opens apps, clicks what you see, controls media and runs routines — direct actions first, local AI only when needed.</p>
-<div class="actions"><a class="btn" href="#commands">Try the commands ↓</a><a class="btn ghost" href="#status">Current build: Latest70</a></div>
-<p class="meta">Active personal prototype · Windows 11 · Python · Proprietary showcase, not an installer</p></section>
+<section class="hero">
+  <div id="lotus3d" aria-hidden="true"></div>
+  <picture><source media="(max-width:700px)" srcset="qwina-lotus-poster.webp"><img class="hero-poster" src="qwina-lotus-bg.webp" alt="A glowing violet lotus over dark water"></picture>
+  <div class="hero-copy">
+    <p class="kicker">Local-first AI · Voice · Vision · Windows automation</p>
+    <h1>something<br><em>is listening.</em></h1>
+    <p class="lede">Hold <kbd>Right Shift</kbd>. Speak English or Hinglish. QWINA opens apps, clicks what you see, plays the song and runs your routine — on your PC, with a local model, no subscription.</p>
+    <p class="meta">Pronounced “Kuyna” · Windows 11 · Active personal prototype by KrispyArc</p>
+  </div>
+  <p class="scroll">scroll ↓</p>
+</section>
 
-<section id="features"><p class="kicker">01 / CAPABILITIES</p><h2>Built to <span>do</span>, not just chat.</h2><div class="grid" id="featureGrid"></div></section>
+<section id="does" class="section">
+  <p class="no">01 — What it does</p>
+  <h2>Built to <em>do</em>,<br>not just chat.</h2>
+  <div class="rows">
+    <article><span>Live Chunk</span><p>Safe commands run while you are still speaking. Close, type, delete and send wait until you release the key.</p><b>PC-tested</b></article>
+    <article><span>Tap on text</span><p>“Tap on gmail.” Windows OCR finds the exact words on screen. If several match, QWINA asks which one — upper centre, lower left — and you just say the place.</p><b>PC-tested</b></article>
+    <article><span>Colour &amp; shape</span><p>“Click on the green circle.” Found by colour, without waking the model.</p><b>PC-tested</b></article>
+    <article><span>Writing mode</span><p>Dictation that writes what you say instead of obeying it. Hinglish stays Hinglish. Say “command mode” to leave.</p><b>PC-tested</b></article>
+    <article><span>Routines</span><p>One phrase, many steps. Study mode opens your class tab, Discord, Spotify and your notes folder, then brings the browser forward.</p><b>PC-tested</b></article>
+    <article><span>Safety</span><p>Nothing closes unless you actually said close. Casual talk and background music are not commands.</p><b>PC-tested</b></article>
+  </div>
+</section>
 
-<section id="how"><p class="kicker">02 / HOW IT WORKS</p><h2>Four routes. <span>Fastest first.</span></h2>
-<div class="grid">
-<article class="box"><b class="route">DIRECT</b><h3>Direct Windows action</h3><p>Predictable commands run as plain Python/Windows actions. No model load, no waiting.</p></article>
-<article class="box"><b class="route">UIA</b><h3>UI Automation</h3><p>Accessible buttons and fields are controlled through Windows UI Automation where available.</p></article>
-<article class="box"><b class="route">OCR + VISION</b><h3>Screen understanding</h3><p>Windows OCR finds text on screen for tap-on-text; a vision model helps when layout matters.</p></article>
-<article class="box"><b class="route">LOCAL AI</b><h3>Local language model</h3><p>Qwen VL 4B via Ollama interprets complex requests locally. Hinglish is normalized first — <i>kholo</i> = open, <i>band</i> = close, <i>awaz</i> = volume.</p></article>
-</div></section>
+<section class="section routes">
+  <p class="no">02 — How it decides</p>
+  <h2>Fastest route<br><em>first.</em></h2>
+  <ol>
+    <li><b>Direct</b><span>Known commands run as plain Windows actions. No model load.</span></li>
+    <li><b>OCR</b><span>Exact on-screen text, in about a blink.</span></li>
+    <li><b>UI Automation</b><span>Real buttons and fields, where Windows exposes them.</span></li>
+    <li><b>Local AI</b><span>One Qwen3-VL 4B model via Ollama, only when reasoning is needed.</span></li>
+  </ol>
+</section>
 
-<section id="commands"><p class="kicker">03 / VOICE COMMANDS</p><h2>Speak naturally. <span>English or Hinglish.</span></h2>
-<p class="lede">Hinglish is a Hindi + English mix. Every example below shows the Hinglish command with its English meaning. Click one to see its execution route. <small>(Illustrative)</small></p>
-<div class="console box"><div class="console-top">QWINA / COMMAND LINE <span>LOCAL SESSION</span></div><p id="consoleOut">“Spotify kholo” — Open Spotify<br><b>Route: DIRECT</b></p></div>
-<div class="grid" id="commandGrid"></div></section>
+<section id="commands" class="section">
+  <p class="no">03 — Commands</p>
+  <h2>Speak the way<br><em>you speak.</em></h2>
+  <p class="note">Hinglish examples, with English beside them. Click one to see its route.</p>
+  <div class="cmdwrap">
+    <div class="cmds" id="cmds"></div>
+    <aside class="terminal"><p>QWINA / local session</p><strong id="cmdOut">“Spotify kholo”</strong><span id="cmdEn">Open Spotify</span><em id="cmdRoute">Route: DIRECT — no model load</em></aside>
+  </div>
+</section>
 
-<section id="status"><p class="kicker">04 / CURRENT BUILD</p><h2>Progress, <span>without the hype.</span></h2><div class="grid">
-<article class="box"><span class="pill incode">IN CODE</span><h3>Latest70 · 3,136 lines</h3><p>Current build snapshot, up from the previous latest58 audit (2,920 lines). Presence in code is not a reliability claim.</p></article>
-<article class="box"><span class="pill testing">PC TESTING</span><h3>Reliability hardening</h3><p>Vision click guard, positional targeting fallback, OCR retry, routine JSON backup, voice-tail preservation.</p></article>
-<article class="box"><span class="pill expanding">EXPANDING</span><h3>Routines &amp; targeting</h3><p>Routine engine, word-level OCR boxes, target-relative selection (right of / below / second).</p></article>
-<article class="box"><span class="pill planned">PLANNED</span><h3>Workflow Studio GUI</h3><p>Visual workflow editor, command catalogue, themes and guided setup. Not part of the current build.</p></article>
-</div></section>
+<section id="orb" class="section orb">
+  <img src="qwina-banner.webp" alt="QWINA wordmark in glowing violet lettering with cherry blossom">
+  <div>
+    <p class="no">04 — Lotus Orb</p>
+    <h2>A face,<br><em>not a window.</em></h2>
+    <p>A glowing lotus floats above the taskbar clock. It breathes when idle, opens when listening, thinks, and speaks. It lives in its own file, so QWINA updates without touching it — and still runs if it is missing.</p>
+    <p class="states">idle · listening · thinking · speaking</p>
+  </div>
+</section>
 
-<section id="roadmap"><p class="kicker">05 / ROADMAP</p><h2>Reliability <span>before features.</span></h2><div class="grid" id="roadGrid"></div>
-<p class="tech">PYTHON · FASTER-WHISPER · OLLAMA · QWEN VL 4B · WINDOWS OCR · PYWINAUTO / UIA · WINDOWS APIS</p></section>
+<section id="roadmap" class="section">
+  <p class="no">05 — Roadmap</p>
+  <h2>Progress,<br><em>without the hype.</em></h2>
+  <div class="stages">
+    <article class="done"><b>Stage 1</b><span>Foundation — PC control</span><i>Done</i></article>
+    <article class="done"><b>Stage 2</b><span>Fast &amp; safe — OCR, Live Chunk, Orb</span><i>Done</i></article>
+    <article class="done"><b>Stage 3</b><span>Workflow — JSON routines, study mode</span><i>Done</i></article>
+    <article class="now"><b>Stage 4</b><span>Trust — did the click actually work?</span><i>Current · 4.1 in code</i></article>
+    <article><b>Stage 5</b><span>Everyday system — toggles, timer, Spotify state</span><i>Planned</i></article>
+    <article><b>Stage 6</b><span>“Hey Qwina” wake session</span><i>Planned</i></article>
+    <article><b>Stage 7</b><span>Workflow Studio GUI</span><i>Planned</i></article>
+    <article><b>Stage 8</b><span>Teach mode, grid snap, drag &amp; drop</span><i>Planned</i></article>
+  </div>
+  <p class="note">Labels mean what they say: PC-tested, in code, planned, parked, rejected. No invented percentages.</p>
+</section>
 </main>
-<footer><img src="assets/qwina-wordmark.webp" alt="QWINA"><p><b>QWINA ✦</b> — Your AI. Your PC. Your Rules.<br>An independent project by <b>KrispyArc</b>. Proprietary — all rights reserved. This site is a project showcase, not the application or an installer.</p></footer>
-<script src="script.js"></script></body></html>
+
+<footer>
+  <p class="foot-brand">Q W I N A</p>
+  <p>Your AI. Your PC. Your Rules.</p>
+  <p class="fine">Proprietary showcase by KrispyArc. Source is not included in this repository. Third-party libraries and models remain under their own licences.</p>
+</footer>
+<script type="module" src="script.js"></script>
+</body></html>

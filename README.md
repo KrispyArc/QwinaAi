@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/qwina-floral-banner.webp" alt="QWINA — Local-first AI, voice, vision and Windows automation" width="100%">
+  <img src="qwina-banner.webp" alt="QWINA — Local-first AI, voice, vision and Windows automation" width="100%">
 </p>
 
 <h1 align="center">QWINA ✦</h1>
@@ -189,8 +189,8 @@ QwinaAi/
 ├── index.html
 ├── styles.css
 ├── script.js
-├── qwina-logo.webp
-└── assets/
+├── qwina-lotus-poster.webp
+└── qwina-banner.webp
 ```
 
 ## 🔐 License & Intellectual Property
